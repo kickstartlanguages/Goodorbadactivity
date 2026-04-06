@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 1 Quiz: Choosing Your First Build</title>
+  <style>
+    :root {
+      --green: #167b57;
+      --green-dark: #0f5d42;
+      --green-soft: #eaf6f0;
+      --cream: #fbfaf7;
+      --text: #1f2a24;
+      --muted: #5b6b63;
+      --border: #d8e4dd;
+      --bad: #a34a2c;
+      --bad-soft: #fff1eb;
+      --good: #146c4e;
+      --good-soft: #edf8f2;
+      --shadow: 0 10px 30px rgba(15, 34, 24, 0.08);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f6faf7 0%, #f8f5ef 100%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .page {
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #1c9368 100%);
+      color: white;
+      border-radius: 28px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      opacity: 0.92;
+      margin-bottom: 8px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 12px;
+      line-height: 1.15;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin: 0;
+      max-width: 760px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .criteria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .mini-card {
+      background: var(--green-soft);
+      border: 1px solid #cfe5da;
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .mini-card strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .cta-row,
+    .actions,
+    .feedback-actions,
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    button {
+      font: inherit;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+
+    .primary {
+      background: var(--green);
+      color: white;
+      box-shadow: 0 8px 20px rgba(22, 123, 87, 0.22);
+    }
+
+    .secondary {
+      background: white;
+      color: var(--green-dark);
+      border: 2px solid #cfe5da;
+    }
+
+    .choice {
+      flex: 1 1 260px;
+      min-height: 92px;
+      text-align: left;
+      padding: 18px 18px;
+      border-radius: 20px;
+      border: 2px solid #dbe8e1;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .choice .choice-title {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .choice .choice-copy {
+      display: block;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .choice:hover {
+      border-color: #a7d1be;
+      box-shadow: 0 10px 24px rgba(15, 34, 24, 0.08);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: #f6faf7;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .progress-outer {
+      width: 100%;
+      height: 12px;
+      background: #e7efe9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green-dark), #31a677);
+      transition: width 0.3s ease;
+    }
+
+    .activity-card {
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #fcfcfb 100%);
+      margin-top: 12px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .prompt {
+      font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .desc {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+
+    .feedback-box {
+      margin-top: 20px;
+      border-radius: 20px;
+      padding: 18px;
+      border: 2px solid transparent;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+
+    .feedback-box.correct {
+      background: var(--good-soft);
+      border-color: #b8dfcb;
+    }
+
+    .feedback-box.incorrect {
+      background: var(--bad-soft);
+      border-color: #f0c7b6;
+    }
+
+    .feedback-label {
+      display: inline-block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .feedback-box.correct .feedback-label {
+      background: #d9efdf;
+      color: #145136;
+    }
+
+    .feedback-box.incorrect .feedback-label {
+      background: #fde0d2;
+      color: #7e341b;
+    }
+
+    .feedback-text {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .hidden { display: none !important; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .summary-card {
+      border-radius: 18px;
+      padding: 16px;
+      background: #f8fbf8;
+      border: 1px solid var(--border);
+    }
+
+    .summary-card strong {
+      display: block;
+      font-size: 1.7rem;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+
+    .summary-card span {
+      color: var(--muted);
+    }
+
+    .plan-box {
+      background: #fcfaf4;
+      border: 1px solid #eadfc4;
+      border-radius: 22px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .plan-box h3 {
+      margin-bottom: 12px;
+      color: #5c4a12;
+    }
+
+    .plan-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .plan-list li { margin-bottom: 10px; }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 680px) {
+      .card, .hero, .activity-card, .plan-box {
+        padding: 18px;
+      }
+
+      .choice {
+        min-height: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="wrap">
+      <section class="hero">
+        <div class="eyebrow">Lesson 1</div>
+        <h1>Choosing your first build</h1>
+        <p>Decide whether each activity idea is a strong first build or not. Look for ideas that are focused, useful, manageable and realistic to create.</p>
+      </section>
+
+      <section id="start-screen" class="card stack">
+        <div>
+          <h2>Good first build or bad first build?</h2>
+          <p>This short quiz will show you <strong>6 activity ideas</strong>. For each one, choose whether it is a <strong>good first build</strong> or a <strong>bad first build</strong> for this course.</p>
+          <p class="small">A strong first activity has one clear aim, is simple enough to build and adapt, is useful for pupils, and is realistic to create with the tools in this course.</p>
+        </div>
+
+        <div>
+          <h3>What makes a good first activity?</h3>
+          <div class="criteria-grid">
+            <div class="mini-card">
+              <strong>Focused</strong>
+              <span>It should have one clear aim.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Useful</strong>
+              <span>It should support learning or revision clearly.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Manageable</strong>
+              <span>It should be realistic to build and adapt.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Simple</strong>
+              <span>It should not try to do too many things at once.</span>
+            </div>
+            <div class="mini-card">
+              <strong>Reusable</strong>
+              <span>It should be easy to use again with new content later.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <button id="start-btn" class="primary">Start quiz</button>
+        </div>
+      </section>
+
+      <section id="quiz-screen" class="card hidden">
+        <div class="topbar">
+          <div class="pill" id="progress-text">Question 1 of 6</div>
+          <div class="pill" id="score-text">Score: 0</div>
+        </div>
+
+        <div class="progress-outer" aria-hidden="true">
+          <div id="progress-bar" class="progress-inner"></div>
+        </div>
+
+        <div class="activity-card">
+          <div class="meta">
+            <span id="subject-tag" class="tag"></span>
+            <span id="year-tag" class="tag"></span>
+          </div>
+
+          <p class="prompt">Is this a good first build or a bad first build?</p>
+          <p id="activity-desc" class="desc"></p>
+
+          <div class="actions">
+            <button id="good-btn" class="choice" type="button">
+              <span class="choice-title">Good first build</span>
+              <span class="choice-copy">Focused, useful, manageable and realistic to create.</span>
+            </button>
+            <button id="bad-btn" class="choice" type="button">
+              <span class="choice-title">Bad first build</span>
+              <span class="choice-copy">Too broad, too ambitious or too complicated for a first project.</span>
+            </button>
+          </div>
+
+          <div id="feedback-box" class="feedback-box" aria-live="polite">
+            <div id="feedback-label" class="feedback-label"></div>
+            <p id="feedback-text" class="feedback-text"></p>
+            <div class="feedback-actions">
+              <button id="next-btn" class="primary">Next question</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="result-screen" class="card hidden stack">
+        <div>
+          <div class="eyebrow" style="color: var(--green-dark);">Well done</div>
+          <h2>Your Lesson 1 quiz is complete</h2>
+          <p id="result-message"></p>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <strong id="final-score">0/6</strong>
+            <span>Your score</span>
+          </div>
+          <div class="summary-card">
+            <strong>Focused</strong>
+            <span>Choose an activity with one clear aim.</span>
+          </div>
+          <div class="summary-card">
+            <strong>Manageable</strong>
+            <span>Keep your first build simple and realistic.</span>
+          </div>
+        </div>
+
+        <div class="plan-box">
+          <h3>Now start planning your own activity idea</h3>
+          <ol class="plan-list">
+            <li>What kind of interactive activity would you like to build?</li>
+            <li>Which class, year group or pupil group is it designed for?</li>
+            <li>What specific knowledge or skill will it help pupils improve?</li>
+            <li>What will the pupil’s task be on screen?</li>
+            <li>Why is this a strong first build?</li>
+          </ol>
+          <p class="small">Key outcome: You should now have a clear answer to the question, <strong>“What interactive activity am I going to build in this course?”</strong></p>
+        </div>
+
+        <div class="result-actions">
+          <button id="restart-btn" class="primary">Try another set of 6</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const goodPool = [
+      {
+        subject: "Languages",
+        year: "Year 10 German",
+        desc: "A multiple-choice vocabulary quiz on the topic of holidays. Pupils read an English word or phrase and choose the correct German answer from four options.",
+        isGood: true,
+        feedback: "This is a good first build because it has one clear aim, uses a simple format, supports useful revision and could be adapted later with a different vocabulary set."
+      },
+      {
+        subject: "English",
+        year: "Year 8",
+        desc: "A multiple-choice quiz on identifying similes, metaphors and personification in short extracts.",
+        isGood: true,
+        feedback: "This is a good first build because it is focused on one clear skill, gives pupils a straightforward task and can be reused later with new examples."
+      },
+      {
+        subject: "History",
+        year: "Year 9",
+        desc: "A retrieval quiz on the causes of the First World War, with pupils choosing the best answer from four options.",
+        isGood: true,
+        feedback: "This is a good first build because it has a clear revision purpose, uses a manageable quiz format and is realistic to build with the tools in this course."
+      },
+      {
+        subject: "Science",
+        year: "Year 11 Biology",
+        desc: "A misconceptions quiz on photosynthesis and respiration, where pupils decide which explanation is correct.",
+        isGood: true,
+        feedback: "This is a good first build because it targets one clear area of understanding, supports useful revision and is simple enough to build and improve later."
+      },
+      {
+        subject: "Geography",
+        year: "Year 7",
+        desc: "A keyword-definition matching quiz on rivers and coasts, with instant feedback after each choice.",
+        isGood: true,
+        feedback: "This is a good first build because it is focused, easy for pupils to understand and simple to adapt later by changing the keywords and definitions."
+      },
+      {
+        subject: "Maths",
+        year: "Year 10",
+        desc: "A worked-example quiz where pupils choose the correct next step in solving linear equations.",
+        isGood: true,
+        feedback: "This is a good first build because it practises one clear skill, keeps the on-screen task simple and could easily be reused with different equations later."
+      }
+    ];
+
+    const badPool = [
+      {
+        subject: "Languages",
+        year: "GCSE Spanish",
+        desc: "A full interactive revision website covering every topic, with separate pages for vocabulary, grammar, reading, writing and speaking.",
+        isGood: false,
+        feedback: "This is not the best first build because it is too broad. It tries to do too much at once, which makes it much harder to build, adapt and finish well."
+      },
+      {
+        subject: "Science",
+        year: "Year 8",
+        desc: "A branching escape-room game with timers, hidden clues, multiple routes and sound effects built into every challenge.",
+        isGood: false,
+        feedback: "This is not the best first build because it depends on lots of extra features and branches. A strong first activity should be simpler and more manageable."
+      },
+      {
+        subject: "English",
+        year: "Year 11",
+        desc: "An interactive revision hub for an entire text, including quote learning, character profiles, theme revision, context work and essay planning all in one tool.",
+        isGood: false,
+        feedback: "This is not the best first build because it covers too many different goals at once. A better first project would focus on one clear task or one specific skill."
+      },
+      {
+        subject: "History",
+        year: "Year 9",
+        desc: "A giant mixed quiz covering everything taught across the whole year in one activity.",
+        isGood: false,
+        feedback: "This is not the best first build because it is too vague and unfocused. A strong first activity should have a much clearer aim and a tighter content focus."
+      },
+      {
+        subject: "Languages",
+        year: "Year 7 French",
+        desc: "One activity combining vocabulary, grammar, reading, listening, pronunciation and translation all at the same time.",
+        isGood: false,
+        feedback: "This is not the best first build because it is trying to assess too many things at once. First builds work better when they focus on one main skill."
+      },
+      {
+        subject: "Maths",
+        year: "Year 10",
+        desc: "A visually elaborate game with levels, badges, animations and bonus rounds built into every question.",
+        isGood: false,
+        feedback: "This is not the best first build because the design is more complicated than it needs to be. A better first activity would keep the format simple and useful."
+      }
+    ];
+
+    const TOTAL_QUESTIONS = 6;
+    let selectedQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+
+    const startScreen = document.getElementById('start-screen');
+    const quizScreen = document.getElementById('quiz-screen');
+    const resultScreen = document.getElementById('result-screen');
+
+    const progressText = document.getElementById('progress-text');
+    const scoreText = document.getElementById('score-text');
+    const progressBar = document.getElementById('progress-bar');
+    const subjectTag = document.getElementById('subject-tag');
+    const yearTag = document.getElementById('year-tag');
+    const activityDesc = document.getElementById('activity-desc');
+    const goodBtn = document.getElementById('good-btn');
+    const badBtn = document.getElementById('bad-btn');
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackLabel = document.getElementById('feedback-label');
+    const feedbackText = document.getElementById('feedback-text');
+    const nextBtn = document.getElementById('next-btn');
+    const finalScore = document.getElementById('final-score');
+    const resultMessage = document.getElementById('result-message');
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function pickQuestions() {
+      const goodPick = shuffle(goodPool).slice(0, 3);
+      const badPick = shuffle(badPool).slice(0, 3);
+      return shuffle([...goodPick, ...badPick]);
+    }
+
+    function startQuiz() {
+      selectedQuestions = pickQuestions();
+      currentIndex = 0;
+      score = 0;
+      answered = false;
+      updateScore();
+      startScreen.classList.add('hidden');
+      resultScreen.classList.add('hidden');
+      quizScreen.classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function updateScore() {
+      scoreText.textContent = `Score: ${score}`;
+    }
+
+    function renderQuestion() {
+      answered = false;
+      const q = selectedQuestions[currentIndex];
+      progressText.textContent = `Question ${currentIndex + 1} of ${TOTAL_QUESTIONS}`;
+      progressBar.style.width = `${((currentIndex) / TOTAL_QUESTIONS) * 100}%`;
+      subjectTag.textContent = q.subject;
+      yearTag.textContent = q.year;
+      activityDesc.textContent = q.desc;
+      feedbackBox.className = 'feedback-box';
+      feedbackBox.classList.remove('show');
+      goodBtn.disabled = false;
+      badBtn.disabled = false;
+      goodBtn.style.opacity = '1';
+      badBtn.style.opacity = '1';
+      nextBtn.textContent = currentIndex === TOTAL_QUESTIONS - 1 ? 'See results' : 'Next question';
+    }
+
+    function lockChoices() {
+      goodBtn.disabled = true;
+      badBtn.disabled = true;
+      goodBtn.style.opacity = '0.82';
+      badBtn.style.opacity = '0.82';
+    }
+
+    function answerQuestion(choiceIsGood) {
+      if (answered) return;
+      answered = true;
+      const q = selectedQuestions[currentIndex];
+      const correct = choiceIsGood === q.isGood;
+      if (correct) score += 1;
+      updateScore();
+      feedbackBox.classList.add('show');
+      feedbackBox.classList.add(correct ? 'correct' : 'incorrect');
+      feedbackLabel.textContent = correct ? 'Correct' : 'Not quite';
+      const starter = correct
+        ? 'Well judged. '
+        : `The better answer was “${q.isGood ? 'Good first build' : 'Bad first build'}.” `;
+      feedbackText.textContent = starter + q.feedback;
+      lockChoices();
+      progressBar.style.width = `${((currentIndex + 1) / TOTAL_QUESTIONS) * 100}%`;
+    }
+
+    function showResults() {
+      quizScreen.classList.add('hidden');
+      resultScreen.classList.remove('hidden');
+      finalScore.textContent = `${score}/${TOTAL_QUESTIONS}`;
+
+      let message = '';
+      if (score === 6) {
+        message = 'Excellent. You have a very clear sense of what makes a strong first build: focused, useful, manageable and realistic.';
+      } else if (score >= 4) {
+        message = 'A strong result. You are starting to identify the difference between focused first builds and ideas that are too broad or overcomplicated.';
+      } else {
+        message = 'A useful starting point. Revisit the criteria for a strong first build, then try another set and look closely at the feedback after each question.';
+      }
+      resultMessage.textContent = message;
+    }
+
+    document.getElementById('start-btn').addEventListener('click', startQuiz);
+    document.getElementById('restart-btn').addEventListener('click', startQuiz);
+    goodBtn.addEventListener('click', () => answerQuestion(true));
+    badBtn.addEventListener('click', () => answerQuestion(false));
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex === TOTAL_QUESTIONS - 1) {
+        showResults();
+      } else {
+        currentIndex += 1;
+        renderQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
